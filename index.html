@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fffdf9" />
+    <title>Onde · Comparateur télécom</title>
+    <link rel="icon" href="assets/onde.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="js/catalogue.js"></script>
+    <script defer src="js/icones.js"></script>
+    <script defer src="js/moteur.js"></script>
+    <script defer src="js/interface.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap head">
+        <a href="#offres" class="brand" aria-label="Onde, accueil"
+          ><img src="assets/onde.svg" width="43" height="43" alt="" />Onde</a
+        >
+        <nav aria-label="Navigation">
+          <a href="#offres" data-page="offres">Explorer</a>
+          <a href="#comparateur" data-page="comparateur">Comparateur <span id="badge">0</span></a>
+          <a href="#catalogues" data-page="catalogues">Catalogues</a>
+        </nav>
+        <div class="right">
+          <button id="hist" class="textBtn" aria-label="Historique des recherches">
+            <i data-icon="clock-3"></i><span>Historique</span></button
+          ><span class="country"
+            ><svg width="23" height="16" viewBox="0 0 30 20" aria-hidden="true">
+              <rect width="30" height="20" rx="2.5" fill="#c52a33" />
+              <path
+                d="M15 4.2 18.45 14.7 9.5 8.2H20.5L11.55 14.7Z"
+                stroke="#00623b"
+                stroke-width="1.4"
+                fill="none"
+              /></svg
+            >Maroc</span
+          >
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="offres" class="page">
+        <div class="hero">
+          <div class="heroArt"></div>
+          <div class="heroCopy">
+            <h1>Le bon forfait, au bon prix<span>.</span></h1>
+            <p>Comparez 31 offres mobiles et Internet de 3 opérateurs marocains.</p>
+            <form id="search" role="search">
+              <i data-icon="search"></i>
+              <input
+                id="q"
+                name="q"
+                aria-label="Rechercher une offre"
+                type="search"
+                autocomplete="off"
+                maxlength="180"
+                placeholder="Ex. 25 Go à 100 DH"
+              />
+              <button class="primary" type="submit">Rechercher</button>
+            </form>
+            <div class="quick">
+              <span>Essayer</span><button data-quick="Forfait 25 Go">Mobile 25 Go</button
+              ><button data-quick="Data entreprise">Data entreprise</button
+              ><button data-quick="Fibre 200 Mb/s">Fibre 200 Mb/s</button>
+            </div>
+          </div>
+        </div>
+        <div class="line serviceLine">
+          <div class="services" role="group" aria-label="Services"></div>
+          <button id="export" class="textBtn"><i data-icon="download"></i>Exporter en CSV</button>
+        </div>
+        <div class="line filtersLine">
+          <div class="filters">
+            <label class="drop"
+              ><i data-icon="users-round"></i><span id="clientText">Clientèle</span
+              ><i data-icon="chevron-down"></i
+              ><select id="client" aria-label="Clientèle">
+                <option value="">Toute clientèle</option>
+                <option>Particulier</option>
+                <option>Entreprise</option>
+              </select></label
+            >
+            <label class="drop"
+              ><i data-icon="radio-tower"></i><span id="opText">Opérateur</span
+              ><i data-icon="chevron-down"></i
+              ><select id="op" aria-label="Opérateur">
+                <option value="">Tous les opérateurs</option>
+                <option value="inwi">inwi</option>
+                <option value="orange">Orange Maroc</option>
+                <option value="iam">Maroc Telecom</option>
+              </select></label
+            >
+            <button id="budget" class="drop">
+              <i data-icon="wallet"></i><span>Budget</span><i data-icon="chevron-down"></i>
+            </button>
+            <button class="drop" id="more">
+              <i data-icon="sliders-horizontal"></i><span>Filtres</span>
+            </button>
+            <button id="reset" class="textBtn" hidden><i data-icon="rotate-ccw"></i>Effacer</button>
+          </div>
+          <label class="sort"
+            ><i data-icon="arrow-down-up"></i><span id="triText">Sélection</span
+            ><i data-icon="chevron-down"></i>
+            <select id="tri" aria-label="Trier les offres">
+              <option value="selection">Sélection</option>
+              <option value="prix">Prix croissant</option>
+              <option value="cout">Coût sur 12 mois</option>
+              <option value="volume">Volume décroissant</option>
+              <option value="debit">Débit décroissant</option>
+            </select></label
+          >
+        </div>
+        <div class="summaryLine">
+          <div id="summary" aria-live="polite"></div>
+          <span id="exportSmall"></span>
+        </div>
+        <div id="grid"></div>
+        <div id="pagination"></div>
+      </section>
+      <section class="page" id="comparateur" hidden></section>
+      <section class="page" id="catalogues" hidden></section>
+    </main>
+    <footer class="wrap">
+      <span>Onde · Comparateur télécom</span
+      ><span>Tarifs issus des brochures, à confirmer avant souscription.</span
+      ><a href="#catalogues">Sources et méthode</a>
+    </footer>
+    <div id="tray" hidden></div>
+    <dialog id="modal" aria-labelledby="modalTitle"></dialog>
+    <div id="toast" role="status" hidden></div>
+    <noscript>Activez JavaScript pour utiliser le comparateur.</noscript>
+  </body>
+</html>
